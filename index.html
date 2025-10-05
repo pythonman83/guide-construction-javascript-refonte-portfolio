@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guide JavaScript - Portfolio Cyberpunk</title>
+    <link rel="shortcut icon" href="images/logo.png" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: #333;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            max-width: 1400px;
+        }
+        h1 {
+            color: #1e3c72;
+            border-bottom: 4px solid #2a5298;
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+        }
+        .step-header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-top: 40px;
+            margin-bottom: 20px;
+        }
+        .step-number {
+            display: inline-block;
+            background: white;
+            color: #1e3c72;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            border-radius: 50%;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        .code-section {
+            background: #f8f9fa;
+            border-left: 4px solid #1e3c72;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+            position: relative;
+        }
+        .code-section pre {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .code-section code {
+            color: #f8f8f2;
+        }
+        .checkpoint {
+            background: #d4edda;
+            border: 2px solid #28a745;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .checkpoint h5 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+        .warning-box {
+            background: #fff3cd;
+            border: 2px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .info-box {
+            background: #d1ecf1;
+            border: 2px solid #17a2b8;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px 0;
+        }
+        .variable-card {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 10px 15px;
+            margin: 10px 0;
+            border-radius: 3px;
+        }
+        .toc {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        .toc a {
+            color: #1e3c72;
+            text-decoration: none;
+            display: block;
+            padding: 5px 0;
+        }
+        .toc a:hover {
+            text-decoration: underline;
+        }
+        .badge-step {
+            background: #1e3c72;
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Guide pas à pas - Construction JavaScript</h1>
+        <p class="lead">Portfolio cyberpunk interactif - Code JavaScript complet</p>
+        <p><strong>Objectif :</strong> Construire l'intégralité du fichier script.js étape par étape</p>
+        <p><strong>Durée estimée :</strong> 6-8 heures | <strong>Niveau :</strong> Intermédiaire</p>
+
+        <div class="toc">
+            <h3>📑 Plan de construction (12 Étapes)</h3>
+            <div class="row">
+                <div class="col-md-6">
+                    <a href="#step1">Étape 1 : Curseur personnalisé</a>
+                    <a href="#step2">Étape 2 : Écran de chargement</a>
+                    <a href="#step3">Étape 3 : Animation Matrix (Canvas)</a>
+                    <a href="#step4">Étape 4 : Système multilingue</a>
+                    <a href="#step5">Étape 5 : Initialisation langue</a>
+                    <a href="#step6">Étape 6 : Particules animées (Canvas)</a>
+                </div>
+                <div class="col-md-6">
+                    <a href="#step7">Étape 7 : Bouton retour en haut</a>
+                    <a href="#step8">Étape 8 : Formulaire de contact</a>
+                    <a href="#step9">Étape 9 : Horloge temps réel</a>
+                    <a href="#step10">Étape 10 : Météo (API)</a>
+                    <a href="#step11">Étape 11 : Modales projets</a>
+                    <a href="#step12">Étape 12 : Musique d'ambiance</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="alert alert-info">
+            <strong>📝 Avant de commencer :</strong>
+            <ul class="mb-0">
+                <li>Créer un fichier vide <code>script.js</code></li>
+                <li>Ouvrir ce fichier dans votre éditeur de code</li>
+                <li>Avoir votre fichier HTML ouvert à côté pour référence</li>
+                <li>Tester chaque étape dans le navigateur (F12 pour la console)</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 1 -->
+        <div class="step-header" id="step1">
+            <span class="step-number">1</span>
+            <span>Curseur Personnalisé qui Suit la Souris</span>
+        </div>
+
+        <div class="info-box">
+            <strong>Objectif :</strong> Créer un curseur visuel qui suit en temps réel le mouvement de la souris.
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 1.1 : Sélectionner l'élément curseur</h5>
+            <p>Récupérer l'élément HTML avec l'ID "cursor" et le stocker dans une variable.</p>
+            <pre><code>const cursor = document.getElementById('cursor');</code></pre>
+            
+            <div class="variable-card">
+                <strong>Variable créée :</strong> <code>cursor</code> - Référence à l'élément &lt;div id="cursor"&gt;
+            </div>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 1.2 : Ajouter l'écouteur de mouvement</h5>
+            <p>Écouter l'événement "mousemove" sur tout le document et mettre à jour la position du curseur.</p>
+            <pre><code>document.addEventListener('mousemove', e => {
+    cursor.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+});</code></pre>
+            
+            <div class="warning-box">
+                <strong>⚠️ Explication technique :</strong>
+                <ul class="mb-0">
+                    <li><code>e.clientX</code> = position horizontale de la souris</li>
+                    <li><code>e.clientY</code> = position verticale de la souris</li>
+                    <li><code>translate3d()</code> = déplace l'élément en 3D (plus performant)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle Étape 1</h5>
+            <ul class="mb-0">
+                <li>Ouvrir la page dans le navigateur</li>
+                <li>Le curseur doit suivre votre souris</li>
+                <li>Vérifier dans la console : aucune erreur</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 2 -->
+        <div class="step-header" id="step2">
+            <span class="step-number">2</span>
+            <span>Écran de Chargement avec Disparition Automatique</span>
+        </div>
+
+        <div class="info-box">
+            <strong>Objectif :</strong> Afficher un écran de chargement qui disparaît en fondu après 1 seconde.
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 2.1 : Écouter le chargement complet de la page</h5>
+            <pre><code>window.addEventListener('load', () => {
+    // Code à exécuter une fois la page chargée
+});</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 2.2 : Ajouter la classe "hidden" pour déclencher le fade-out</h5>
+            <p>À l'intérieur de l'événement 'load', ajouter ce code :</p>
+            <pre><code>window.addEventListener('load', () => {
+    document.getElementById('loadingScreen').classList.add('hidden');
+    
+    setTimeout(() => {
+        document.getElementById('loadingScreen').style.display = 'none';
+    }, 1000);
+});</code></pre>
+            
+            <div class="warning-box">
+                <strong>📌 Logique :</strong>
+                <ol class="mb-0">
+                    <li>Ajouter classe "hidden" → démarre animation CSS fade-out</li>
+                    <li>Attendre 1000ms (1 seconde)</li>
+                    <li>Supprimer complètement l'élément avec display: none</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle Étape 2</h5>
+            <ul class="mb-0">
+                <li>Rafraîchir la page</li>
+                <li>L'écran de chargement doit disparaître en fondu après 1 seconde</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 3 -->
+        <div class="step-header" id="step3">
+            <span class="step-number">3</span>
+            <span>Animation Matrix - Pluie de Code (Canvas)</span>
+        </div>
+
+        <div class="info-box">
+            <strong>Objectif :</strong> Créer l'effet "Matrix" avec des caractères qui tombent en cascade.
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 3.1 : Sélectionner le canvas et configurer le contexte</h5>
+            <pre><code>const canvas = document.getElementById('matrixCanvas');
+const ctx = canvas.getContext('2d');</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 3.2 : Définir la taille du canvas</h5>
+            <pre><code>canvas.width = innerWidth;
+canvas.height = innerHeight;</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 3.3 : Définir les caractères à afficher</h5>
+            <pre><code>const letters = 'アカサタナハマヤラワ0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';</code></pre>
+            
+            <div class="info-box">
+                <strong>💡 Alternative simple :</strong> Pour tester, vous pouvez commencer avec <code>const letters = '01';</code>
+            </div>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 3.4 : Calculer les colonnes et initialiser les gouttes</h5>
+            <pre><code>const fontSize = 16;
+const columns = Math.floor(canvas.width / fontSize);
+const drops = Array(columns).fill(1);</code></pre>
+            
+            <div class="variable-card">
+                <strong>Variables créées :</strong>
+                <ul class="mb-0">
+                    <li><code>fontSize</code> = 16px (taille des caractères)</li>
+                    <li><code>columns</code> = nombre de colonnes selon largeur écran</li>
+                    <li><code>drops</code> = tableau pour stocker position Y de chaque goutte</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 3.5 : Créer la fonction de dessin</h5>
+            <pre><code>function draw() {
+    // 1. Créer effet de traînée avec rectangle semi-transparent
+    ctx.fillStyle = 'rgba(0,0,0,0.05)';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
+    // 2. Définir couleur et police du texte
+    ctx.fillStyle = '#0f0';
+    ctx.font = fontSize + 'px monospace';
+    
+    // 3. Dessiner chaque goutte
+    drops.forEach((y, i) => {
+        const text = letters.charAt(Math.floor(Math.random() * letters.length));
+        const x = i * fontSize;
+        
+        ctx.fillText(text, x, y * fontSize);
+        
+        // Réinitialiser si hors écran
+        if (y * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        
+        // Faire descendre la goutte
+        drops[i]++;
+    });
+}</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 3.6 : Lancer l'animation</h5>
+            <pre><code>setInterval(draw, 50);</code></pre>
+            
+            <div class="warning-box">
+                <strong>⏱️ Fréquence :</strong> 50ms = 20 images par seconde (fluide mais pas trop rapide)
+            </div>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 3.7 : Gérer le redimensionnement de la fenêtre</h5>
+            <pre><code>window.addEventListener('resize', () => {
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+});</code></pre>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle Étape 3</h5>
+            <ul class="mb-0">
+                <li>Des caractères verts doivent tomber sur tout l'écran</li>
+                <li>Effet de traînée visible derrière les lettres</li>
+                <li>Animation continue et fluide</li>
+                <li>Redimensionner la fenêtre → canvas s'adapte</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 4 -->
+        <div class="step-header" id="step4">
+            <span class="step-number">4</span>
+            <span>Système Multilingue (FR ⇄ EN)</span>
+        </div>
+
+        <div class="info-box">
+            <strong>Objectif :</strong> Créer les fonctions pour changer la langue et afficher un toast de notification.
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 4.1 : Créer la fonction d'affichage du toast</h5>
+            <pre><code>function showLanguageToast(message) {
+    const toast = document.getElementById('language-toast');
+    toast.textContent = message;
+    toast.style.opacity = '1';
+    
+    if (toast.hideTimeout) clearTimeout(toast.hideTimeout);
+    
+    toast.hideTimeout = setTimeout(() => {
+        toast.style.opacity = '0';
+    }, 3000);
+}</code></pre>
+            
+            <div class="warning-box">
+                <strong>📌 Logique :</strong>
+                <ol class="mb-0">
+                    <li>Afficher le message dans le toast</li>
+                    <li>Rendre visible (opacity: 1)</li>
+                    <li>Annuler timeout précédent si existe</li>
+                    <li>Créer nouveau timeout de 3 secondes pour cacher</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 4.2 : Créer la fonction de changement de langue</h5>
+            <pre><code>function toggleLanguage() {
+    const html = document.documentElement;
+    const current = html.getAttribute('lang');
+    const next = current === 'fr' ? 'en' : 'fr';
+    
+    html.setAttribute('lang', next);
+    
+    document.querySelectorAll('[data-fr]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + next);
+    });
+    
+    document.getElementById('langBtn').textContent = next.toUpperCase();
+    
+    document.title = document.querySelector('title').getAttribute('data-' + next);
+    
+    const toastMessage = next === 'fr' ? 'Langue changée en français' : 'Language switched to English';
+    showLanguageToast(toastMessage);
+}</code></pre>
+            
+            <div class="info-box">
+                <strong>🔄 Étapes de la fonction :</strong>
+                <ol class="mb-0">
+                    <li>Récupérer langue actuelle</li>
+                    <li>Déterminer prochaine langue (ternaire)</li>
+                    <li>Mettre à jour attribut lang</li>
+                    <li>Parcourir tous les [data-fr] et changer leur texte</li>
+                    <li>Mettre à jour bouton de langue</li>
+                    <li>Mettre à jour titre de page</li>
+                    <li>Afficher toast de confirmation</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle Étape 4</h5>
+            <ul class="mb-0">
+                <li>Ajouter temporairement : <code>toggleLanguage()</code> dans la console</li>
+                <li>Les textes doivent changer de langue</li>
+                <li>Toast visible pendant 3 secondes</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 5 -->
+        <div class="step-header" id="step5">
+            <span class="step-number">5</span>
+            <span>Initialisation de la Langue au Chargement</span>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 5.1 : Initialiser au chargement du DOM</h5>
+            <pre><code>document.addEventListener('DOMContentLoaded', () => {
+    const defaultLang = document.documentElement.getAttribute('lang') || 'fr';
+    document.documentElement.setAttribute('lang', defaultLang);
+    
+    document.querySelectorAll('[data-fr]').forEach(el => {
+        el.textContent = el.getAttribute('data-' + defaultLang);
+    });
+    
+    document.getElementById('langBtn').textContent = (defaultLang === 'fr' ? 'EN' : 'FR');
+    
+    document.getElementById('year').textContent = new Date().getFullYear();
+});</code></pre>
+            
+            <div class="warning-box">
+                <strong>💡 Bonus :</strong> Cette initialisation met aussi à jour l'année dynamiquement !
+            </div>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle Étape 5</h5>
+            <ul class="mb-0">
+                <li>Recharger la page → langue par défaut appliquée</li>
+                <li>Année actuelle affichée dans le footer</li>
+                <li>Bouton langue affiche la bonne valeur (EN ou FR)</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 6 -->
+        <div class="step-header" id="step6">
+            <span class="step-number">6</span>
+            <span>Particules Animées Interconnectées (Canvas)</span>
+        </div>
+
+        <div class="info-box">
+            <strong>Objectif :</strong> Créer 100 particules qui bougent et se connectent entre elles.
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 6.1 : Initialiser le canvas particules</h5>
+            <pre><code>const canvasParticles = document.getElementById('cyberParticles');
+const ctxParticles = canvasParticles.getContext('2d');
+
+function resizeCanvas() {
+    canvasParticles.width = window.innerWidth;
+    canvasParticles.height = window.innerHeight;
+}
+resizeCanvas();</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 6.2 : Définir les constantes</h5>
+            <pre><code>const particlesArray = [];
+const numParticles = 100;
+const connectionDistance = 120;</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 6.3 : Créer la classe Particle</h5>
+            <pre><code>class Particle {
+    constructor() {
+        this.x = Math.random() * canvasParticles.width;
+        this.y = Math.random() * canvasParticles.height;
+        this.radius = Math.random() * 2 + 2;
+        this.speedX = (Math.random() - 0.5) * 1;
+        this.speedY = (Math.random() - 0.5) * 1;
+    }
+    
+    update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        
+        if (this.x < 0 || this.x > canvasParticles.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvasParticles.height) this.speedY *= -1;
+    }
+    
+    draw() {
+        ctxParticles.beginPath();
+        ctxParticles.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+        ctxParticles.fillStyle = 'rgba(0,255,255,0.9)';
+        ctxParticles.shadowBlur = 15;
+        ctxParticles.shadowColor = '#00ffff';
+        ctxParticles.fill();
+    }
+}</code></pre>
+            
+            <div class="variable-card">
+                <strong>Propriétés de Particle :</strong>
+                <ul class="mb-0">
+                    <li><code>x, y</code> : position aléatoire</li>
+                    <li><code>radius</code> : taille entre 2 et 4px</li>
+                    <li><code>speedX, speedY</code> : vitesse aléatoire -0.5 à +0.5</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 6.4 : Fonction de connexion des particules</h5>
+            <pre><code>function connectParticles() {
+    for (let i = 0; i < particlesArray.length; i++) {
+        for (let j = i + 1; j < particlesArray.length; j++) {
+            const dx = particlesArray[i].x - particlesArray[j].x;
+            const dy = particlesArray[i].y - particlesArray[j].y;
+            const distance = Math.sqrt(dx * dx + dy * dy);
+            
+            if (distance < connectionDistance) {
+                ctxParticles.beginPath();
+                ctxParticles.strokeStyle = `rgba(0,255,255,${1 - distance / connectionDistance})`;
+                ctxParticles.lineWidth = 1;
+                ctxParticles.moveTo(particlesArray[i].x, particlesArray[i].y);
+                ctxParticles.lineTo(particlesArray[j].x, particlesArray[j].y);
+                ctxParticles.stroke();
+            }
+        }
+    }
+}</code></pre>
+            
+            <div class="warning-box">
+                <strong>🔬 Formule distance :</strong> Théorème de Pythagore : √(dx² + dy²)
+                <br><strong>📐 Opacité ligne :</strong> Plus proche = plus visible : 1 - (distance / 120)
+            </div>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 6.5 : Initialiser les particules</h5>
+            <pre><code>function initParticles() {
+    particlesArray.length = 0;
+    for (let i = 0; i < numParticles; i++) {
+        particlesArray.push(new Particle());
+    }
+}</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 6.6 : Boucle d'animation</h5>
+            <pre><code>function animateParticles() {
+    ctxParticles.clearRect(0, 0, canvasParticles.width, canvasParticles.height);
+    
+    particlesArray.forEach(p => {
+        p.update();
+        p.draw();
+    });
+    
+    connectParticles();
+    
+    requestAnimationFrame(animateParticles);
+}</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 6.7 : Gérer le redimensionnement</h5>
+            <pre><code>window.addEventListener('resize', () => {
+    resizeCanvas();
+    initParticles();
+});</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 6.8 : Lancer l'animation</h5>
+            <pre><code>initParticles();
+animateParticles();</code></pre>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle Étape 6</h5>
+            <ul class="mb-0">
+                <li>100 particules cyan visibles et animées</li>
+                <li>Lignes apparaissent entre particules proches</li>
+                <li>Particules rebondissent sur les bords</li>
+                <li>Effet glow (halo lumineux) visible</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 7 -->
+        <div class="step-header" id="step7">
+            <span class="step-number">7</span>
+            <span>Bouton Retour en Haut de Page</span>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 7.1 : Sélectionner le bouton</h5>
+            <pre><code>const scrollTopBtn = document.getElementById("scrollTopBtn");</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 7.2 : Afficher/cacher selon le scroll</h5>
+            <pre><code>window.addEventListener("scroll", () => {
+    if (window.scrollY > 200) {
+        scrollTopBtn.style.display = "block";
+    } else {
+        scrollTopBtn.style.display = "none";
+    }
+});</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 7.3 : Gérer le clic pour remonter</h5>
+            <pre><code>scrollTopBtn.addEventListener("click", () => {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});</code></pre>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle Étape 7</h5>
+            <ul class="mb-0">
+                <li>Scroll de plus de 200px → bouton apparaît</li>
+                <li>Clic sur le bouton → remonte en douceur</li>
+                <li>En haut de page → bouton disparaît</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 8 -->
+        <div class="step-header" id="step8">
+            <span class="step-number">8</span>
+            <span>Formulaire de Contact avec Envoi AJAX</span>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 8.1 : Créer le gestionnaire de soumission</h5>
+            <pre><code>document.addEventListener('DOMContentLoaded', () => {
+    const form = document.querySelector('form');
+    
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        
+        const formData = new FormData(form);
+        const action = form.getAttribute('action');
+        
+        const response = await fetch(action, {
+            method: 'POST',
+            body: formData,
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+        
+        if (response.ok) {
+            alert("✅ Message envoyé avec succès !");
+            form.reset();
+        } else {
+            alert("❌ Une erreur est survenue. Veuillez réessayer.");
+        }
+    });
+});</code></pre>
+            
+            <div class="warning-box">
+                <strong>⚠️ Important :</strong>
+                <ul class="mb-0">
+                    <li><code>e.preventDefault()</code> empêche le rechargement de page</li>
+                    <li><code>async/await</code> pour gérer la réponse asynchrone</li>
+                    <li><code>FormData</code> récupère automatiquement tous les champs</li>
+                    <li><code>response.ok</code> = true si code 200-299</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle Étape 8</h5>
+            <ul class="mb-0">
+                <li>Remplir le formulaire et envoyer</li>
+                <li>Pas de rechargement de page</li>
+                <li>Alert de confirmation affichée</li>
+                <li>Formulaire vidé après envoi réussi</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 9 -->
+        <div class="step-header" id="step9">
+            <span class="step-number">9</span>
+            <span>Horloge en Temps Réel</span>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 9.1 : Créer la fonction dans une IIFE</h5>
+            <pre><code>(function () {
+    const clockEl = document.getElementById('navClock');
+    
+    function updateClock() {
+        const now = new Date();
+        clockEl.textContent = now.toLocaleTimeString('fr-FR', {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+        });
+    }
+    
+    setInterval(updateClock, 1000);
+    updateClock();
+})();</code></pre>
+            
+            <div class="info-box">
+                <strong>💡 IIFE (Immediately Invoked Function Expression) :</strong>
+                <ul class="mb-0">
+                    <li>Fonction qui s'exécute immédiatement</li>
+                    <li>Variables isolées (pas de pollution globale)</li>
+                    <li>Syntaxe : <code>(function() { ... })()</code></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle Étape 9</h5>
+            <ul class="mb-0">
+                <li>Horloge visible dans la navigation</li>
+                <li>Format HH:MM:SS</li>
+                <li>Mise à jour chaque seconde</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 10 -->
+        <div class="step-header" id="step10">
+            <span class="step-number">10</span>
+            <span>Météo en Temps Réel (API OpenWeatherMap)</span>
+        </div>
+
+        <div class="warning-box">
+            <strong>🔑 Prérequis :</strong> Obtenir une clé API gratuite sur <a href="https://openweathermap.org/api" target="_blank">openweathermap.org</a>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 10.1 : Créer la requête API dans l'IIFE précédente</h5>
+            <p>Ajouter ce code DANS la même IIFE (après l'horloge) :</p>
+            <pre><code>    const weatherEl = document.getElementById('navWeather');
+    const apiKey = 'd5b9a4c03bad559f42497c17ed379718'; // Remplacer par votre clé
+    const city = 'Draguignan,FR';
+
+    fetch(`https://api.openweathermap.org/data/2.5/weather?q=${encodeURIComponent(city)}&appid=${apiKey}&units=metric&lang=fr`)
+        .then(res => {
+            if (!res.ok) {
+                throw new Error(`Erreur API météo : ${res.status}`);
+            }
+            return res.json();
+        })
+        .then(data => {
+            if (!data.weather || !data.main) {
+                throw new Error('Données météo incomplètes');
+            }
+            const icon = data.weather[0].icon;
+            const desc = data.weather[0].description;
+            const temp = data.main.temp;
+            
+            weatherEl.innerHTML = `
+                <img src="https://openweathermap.org/img/wn/${icon}.png" alt="${desc}" title="${desc}">
+                <span>${temp}°C — ${desc}</span>
+            `;
+        })
+        .catch(err => {
+            console.error('Erreur lors de la récupération météo :', err);
+            weatherEl.textContent = '🌡️ météo indisponible';
+        });</code></pre>
+            
+            <div class="variable-card">
+                <strong>Paramètres API :</strong>
+                <ul class="mb-0">
+                    <li><code>q</code> : ville (Draguignan,FR)</li>
+                    <li><code>appid</code> : votre clé API</li>
+                    <li><code>units=metric</code> : température en Celsius</li>
+                    <li><code>lang=fr</code> : description en français</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle Étape 10</h5>
+            <ul class="mb-0">
+                <li>Icône météo visible dans la navigation</li>
+                <li>Température affichée en °C</li>
+                <li>Description en français</li>
+                <li>Si erreur : "🌡️ météo indisponible"</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 11 -->
+        <div class="step-header" id="step11">
+            <span class="step-number">11</span>
+            <span>Modales de Projets avec Bootstrap</span>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 11.1 : Définir les données des projets</h5>
+            <pre><code>document.addEventListener('DOMContentLoaded', () => {
+    const modal = new bootstrap.Modal(document.getElementById('projectModal'));
+    const modalTitle = document.getElementById('projectModalLabel');
+    const modalImage = document.getElementById('projectModalImage');
+    const modalDesc = document.getElementById('projectModalDescription');
+
+    const projectData = {
+        "Projet Alpha": {
+            img: "images/project-alpha.jpg",
+            title: { fr: "Projet Alpha", en: "Project Alpha" },
+            desc: {
+                fr: "Projet Alpha est une application web immersive utilisant la réalité augmentée...",
+                en: "Project Alpha is an immersive web application using augmented reality..."
+            }
+        },
+        "Projet BioTech": {
+            img: "images/project-biotech.png",
+            title: { fr: "Projet BioTech", en: "BioTech Project" },
+            desc: {
+                fr: "BioTech est une solution IA pour analyser des données génétiques...",
+                en: "BioTech is an AI solution for analyzing genetic data..."
+            }
+        },
+        "Cyber Réseau": {
+            img: "images/cyber-reseau.jpg",
+            title: { fr: "Cyber Réseau", en: "Cyber Network" },
+            desc: {
+                fr: "Cyber Réseau est une plateforme sécurisée basée sur chiffrement quantique...",
+                en: "Cyber Network is a secure platform based on quantum encryption..."
+            }
+        },
+        "Vision Data": {
+            img: "images/vision-data.jpg",
+            title: { fr: "Vision Data", en: "Vision Data" },
+            desc: {
+                fr: "Vision Data est un dashboard interactif pour la visualisation de données...",
+                en: "Vision Data is an interactive dashboard for big data visualization..."
+            }
+        },
+        "Jeu Neuronique": {
+            img: "images/jeu-neuronique.jpg",
+            title: { fr: "Jeu Neuronique", en: "Neuronic Game" },
+            desc: {
+                fr: "Jeu Neuronique est un mini-jeu web utilisant IA pour adapter les niveaux...",
+                en: "Neuronic Game is a web mini-game using AI to adapt levels..."
+            }
+        },
+        "Mobile Xperience": {
+            img: "images/mobile-xperience.jpg",
+            title: { fr: "Mobile Xperience", en: "Mobile Xperience" },
+            desc: {
+                fr: "Mobile Xperience est une application mobile à interface 3D holographique...",
+                en: "Mobile Xperience is a mobile app with a 3D holographic interface..."
+            }
+        }
+    };</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 11.2 : Gérer l'ouverture des modales</h5>
+            <p>Ajouter dans le même bloc DOMContentLoaded :</p>
+            <pre><code>    document.querySelectorAll('.open-modal-btn').forEach(btn => {
+        btn.addEventListener('click', e => {
+            e.preventDefault();
+            const projectKey = btn.getAttribute('data-title');
+            const data = projectData[projectKey];
+            
+            if (data) {
+                modalTitle.setAttribute('data-fr', data.title.fr);
+                modalTitle.setAttribute('data-en', data.title.en);
+                modalDesc.setAttribute('data-fr', data.desc.fr);
+                modalDesc.setAttribute('data-en', data.desc.en);
+
+                const currentLang = document.documentElement.getAttribute('lang') || 'fr';
+                modalTitle.textContent = data.title[currentLang];
+                modalDesc.textContent = data.desc[currentLang];
+
+                modalImage.src = data.img;
+                modalImage.alt = data.title[currentLang];
+
+                modal.show();
+            }
+        });
+    });
+});</code></pre>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 11.3 : Ajouter le son à l'ouverture</h5>
+            <p>APRÈS le bloc DOMContentLoaded, ajouter :</p>
+            <pre><code>const modalSound = document.getElementById('modalSound');
+const projectModal = document.getElementById('projectModal');
+
+projectModal.addEventListener('shown.bs.modal', () => {
+    modalSound.currentTime = 0;
+    modalSound.play();
+});</code></pre>
+            
+            <div class="info-box">
+                <strong>📢 Événement Bootstrap :</strong> <code>shown.bs.modal</code> se déclenche APRÈS l'ouverture complète de la modale
+            </div>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle Étape 11</h5>
+            <ul class="mb-0">
+                <li>Clic sur bouton projet → modale s'ouvre</li>
+                <li>Titre, image et description corrects</li>
+                <li>Respecte la langue actuelle (FR/EN)</li>
+                <li>Son joué à l'ouverture</li>
+            </ul>
+        </div>
+
+        <!-- ÉTAPE 12 -->
+        <div class="step-header" id="step12">
+            <span class="step-number">12</span>
+            <span>Musique d'Ambiance avec Contrôle Volume</span>
+        </div>
+
+        <div class="code-section">
+            <h5>Étape 12.1 : Configurer la musique</h5>
+            <pre><code>document.addEventListener('DOMContentLoaded', () => {
+    const bgMusic = document.getElementById('backgroundMusic');
+    const volumeControl = document.getElementById('volumeControl');
+
+    // Volume initial : 20%
+    bgMusic.volume = 0.2;
+    volumeControl.value = 0.2;
+
+    // Réglage du volume via l'input range
+    volumeControl.addEventListener('input', () => {
+        bgMusic.volume = volumeControl.value;
+    });
+
+    // Démarrage manuel en cas de blocage navigateur
+    document.body.addEventListener('click', () => {
+        if (bgMusic.paused) bgMusic.play();
+    }, { once: true });
+});</code></pre>
+            
+            <div class="warning-box">
+                <strong>🚨 Restriction navigateur :</strong>
+                <ul class="mb-0">
+                    <li>Les navigateurs bloquent l'autoplay audio</li>
+                    <li>Solution : lancer la musique au premier clic utilisateur</li>
+                    <li><code>{ once: true }</code> = écoute une seule fois</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="checkpoint">
+            <h5>✅ Point de contrôle Étape 12</h5>
+            <ul class="mb-0">
+                <li>Volume initial à 20%</li>
+                <li>Slider de volume fonctionnel</li>
+                <li>Musique démarre au premier clic sur la page</li>
+                <li>Lecture en boucle (attribut loop dans HTML)</li>
+            </ul>
+        </div>
+
+        <!-- VALIDATION FINALE -->
+        <div class="step-header" style="background: linear-gradient(135deg, #28a745 0%, #20c997 100%);">
+            <span class="step-number">✓</span>
+            <span>Validation Finale et Tests</span>
+        </div>
+
+        <div class="alert alert-success">
+            <h4>🎉 Félicitations ! Votre code JavaScript est complet !</h4>
+            <p>Effectuez maintenant cette checklist finale :</p>
+        </div>
+
+        <table class="table table-bordered">
+            <thead class="table-success">
+                <tr>
+                    <th width="70%">Test à effectuer</th>
+                    <th width="30%">Statut</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>1. Ouvrir la console (F12) → Aucune erreur JavaScript</td>
+                    <td class="text-center">☐</td>
+                </tr>
+                <tr>
+                    <td>2. Curseur personnalisé suit la souris</td>
+                    <td class="text-center">☐</td>
+                </tr>
+                <tr>
+                    <td>3. Écran de chargement disparaît après 1 seconde</td>
+                    <td class="text-center">☐</td>
+                </tr>
+                <tr>
+                    <td>4. Animation Matrix visible en arrière-plan</td>
+                    <td class="text-center">☐</td>
+                </tr>
+                <tr>
+                    <td>5. 100 particules cyan animées avec connexions</td>
+                    <td class="text-center">☐</td>
+                </tr>
+                <tr>
+                    <td>6. Changement langue FR/EN fonctionnel avec toast</td>
+                    <td class="text-center">☐</td>
+                </tr>
+                <tr>
+                    <td>7. Horloge mise à jour chaque seconde (HH:MM:SS)</td>
+                    <td class="text-center">☐</td>
+                </tr>
+                <tr>
+                    <td>8. Météo affichée avec icône (ou message d'erreur)</td>
+                    <td class="text-center">☐</td>
+                </tr>
+                <tr>
+                    <td>9. Bouton scroll top apparaît après 200px de scroll</td>
+                    <td class="text-center">☐</td>
+                </tr>
+                <tr>
+                    <td>10. Formulaire s'envoie sans recharger la page</td>
+                    <td class="text-center">☐</td>
+                </tr>
+                <tr>
+                    <td>11. Modales projets s'ouvrent avec son</td>
+                    <td class="text-center">☐</td>
+                </tr>
+                <tr>
+                    <td>12. Musique démarre au clic, volume contrôlable</td>
+                    <td class="text-center">☐</td>
+                </tr>
+                <tr>
+                    <td>13. Redimensionner fenêtre → Canvas s'adaptent</td>
+                    <td class="text-center">☐</td>
+                </tr>
+                <tr>
+                    <td>14. Année actuelle affichée dans footer</td>
+                    <td class="text-center">☐</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="info-box">
+            <h5>🔍 Déboguer les erreurs courantes</h5>
+            <table class="table table-sm">
+                <tr>
+                    <td><strong>Erreur :</strong> "Cannot read property of null"</td>
+                    <td>→ L'élément HTML n'existe pas, vérifier l'ID</td>
+                </tr>
+                <tr>
+                    <td><strong>Canvas vide</strong></td>
+                    <td>→ Vérifier la taille (width/height) du canvas</td>
+                </tr>
+                <tr>
+                    <td><strong>Langue ne change pas</strong></td>
+                    <td>→ Vérifier attributs data-fr et data-en dans HTML</td>
+                </tr>
+                <tr>
+                    <td><strong>Météo indisponible</strong></td>
+                    <td>→ Vérifier la clé API, la console pour erreur CORS</td>
+                </tr>
+                <tr>
+                    <td><strong>Formulaire recharge la page</strong></td>
+                    <td>→ Vérifier présence de e.preventDefault()</td>
+                </tr>
+                <tr>
+                    <td><strong>Musique ne démarre pas</strong></td>
+                    <td>→ Cliquer sur la page (restriction navigateur)</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="alert alert-warning">
+            <h5>⚙️ Optimisations possibles (bonus)</h5>
+            <ul>
+                <li>Utiliser <code>const</code> et <code>let</code> au lieu de <code>var</code></li>
+                <li>Ajouter <code>try/catch</code> autour des fetch API</li>
+                <li>Minifier le code pour la production</li>
+                <li>Ajouter des commentaires pour chaque fonction</li>
+                <li>Utiliser <code>debounce</code> sur l'événement resize</li>
+            </ul>
+        </div>
+
+        <div class="text-center mt-5 p-4" style="background: #f8f9fa; border-radius: 10px;">
+            <h3 style="color: #28a745;">✅ Formation terminée !</h3>
+            <p class="lead">Vous maîtrisez maintenant :</p>
+            <div class="row mt-3">
+                <div class="col-md-4">
+                    <h5>Canvas HTML5</h5>
+                    <p>Animations Matrix et particules</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>API externes</h5>
+                    <p>Météo et formulaire AJAX</p>
+                </div>
+                <div class="col-md-4">
+                    <h5>Interactivité</h5>
+                    <p>Multilingue, modales, audio</p>
+                </div>
+            </div>
+            <p class="text-muted mt-4">Document créé pour la formation développeur web • Bonne continuation ! 🚀</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
